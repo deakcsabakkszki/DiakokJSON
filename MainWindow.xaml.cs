@@ -21,7 +21,7 @@ namespace DiakokJSON
             "zsebpénz": 5000,
             "telefonTípus": "android"
         }*/
-        public Nev név {  get; set; }
+        public Nev név { get; set; }
         public String telefonszám {  get; set; }
         public String emailcím {  get; set; }
         public int zsebpénz {  get; set; }
@@ -42,6 +42,11 @@ namespace DiakokJSON
         public string keresztnév {  get; set; }
         public string vezetéknév {  get; set; }
 
+        public override string? ToString()
+        {
+            return vezetéknév+" "+ keresztnév;
+        }
+
         public Nev(string keresztnév, string vezetéknév)
         {
             this.keresztnév = keresztnév;
@@ -58,8 +63,9 @@ namespace DiakokJSON
         private void feldolgozas(object sender, RoutedEventArgs e)
         {
             string jsonfile = File.ReadAllText("diakok.json");
-            MessageBox.Show(jsonfile);
+            //MessageBox.Show(jsonfile);
             List<Diak> diakok=JsonSerializer.Deserialize<List<Diak>>(jsonfile);
+            dataGrid.ItemsSource = diakok;
         }
     }
 }
